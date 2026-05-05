@@ -24,10 +24,13 @@ Emoji Test 是一个为 SillyTavern 设计的表情管理扩展，提供 AI 驱�
 ### 文件结构
 
 ```
-emoji-test/
-├── index.js          # 主逻辑文件（约 2460 行）
-├── manifest.json     # 扩展配置文件
-└── style.css         # 样式文件（约 330 行）
+third-party/
+├── emoji-test/
+│   ├── index.js          # 主逻辑文件
+│   ├── manifest.json     # 扩展配置文件
+│   └── style.css         # 样式文件
+├── .gitkeep
+└── README.md
 ```
 
 ### 核心模块
@@ -43,7 +46,7 @@ emoji-test/
 ### 数据流
 
 ```
-用户消息 → MESSAGE_RECEIVED 事件 → classifyAndSetExpression() 
+用户消息 → MESSAGE_RECEIVED 事件 → classifyAndSetExpression()
     → getExpressionLabel() → AI 分类器
     → setExpression() → chooseSpriteForExpression()
     → setImage() → 更新 UI 显示
@@ -53,9 +56,9 @@ emoji-test/
 
 ### 手动安装
 
-1. 将 `emoji-test` 文件夹复制到以下目录：
+1. 将 `third-party` 文件夹（包含 `emoji-test` 子目录）复制到以下目录：
    ```
-   public/scripts/extensions/third-party/
+   public/scripts/extensions/
    ```
 
 2. 重启 SillyTavern，扩展会自动加载
@@ -77,7 +80,11 @@ emoji-test/
     "js": "index.js",
     "css": "style.css",
     "author": "Test",
-    "version": "1.0.1"
+    "version": "1.0.1",
+    "homePage": "",
+    "hooks": {
+        "activate": "init"
+    }
 }
 ```
 
