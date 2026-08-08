@@ -1,0 +1,14 @@
+{
+    "display_name": "立绘显示器3.0",
+    "loading_order": 100,
+    "requires": [],
+    "optional": [
+        "classify"
+    ],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "Test",
+    "version": "1.1.0",
+    "home_page": "",
+    "description": "AI 驱动的角色表情/立绘管理与显示扩展：支持多角色表情分类、自由悬浮窗口、视频播放、表情图片浏览器（分页/批量管理）与预设导入导出。"
+}
